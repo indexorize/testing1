@@ -1,16 +1,523 @@
-.product-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Shop</title>
+
+<style>
+* {
+  box-sizing: border-box;
 }
 
-.product-description {
-    min-height: 60px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
 }
 
-.product-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
+header {
+  background-color: #f1f1f1;
+  padding: 20px 10px;
+  text-align: center;
 }
+
+header h1 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+/* NAVIGATION */
+
+ul.topnav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #333;
+}
+
+ul.topnav li {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+ul.topnav li a {
+  display: block;
+  padding: 16px 3px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+ul.topnav li a:hover,
+ul.topnav li a.active {
+  background-color: #ddd;
+  color: black;
+}
+
+/* PAGES */
+
+.page {
+  display: none;
+  padding: 20px 12px;
+}
+
+.page.active {
+  display: block;
+}
+
+/* PRODUCT GRID */
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.product {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 9px;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 7px;
+  display: block;
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.product p {
+  font-size: 13px;
+  color: #555;
+  text-align: left;
+  min-height: 38px;
+  margin: 0 0 8px;
+}
+
+/* PRODUCT 2 SLIDESHOW */
+
+.slider {
+  position: relative;
+  width: 100%;
+}
+
+.slider img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: black;
+  border-radius: 7px;
+}
+
+.slide-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  gap: 3px;
+}
+
+.slide-controls button {
+  padding: 5px 9px;
+  font-size: 12px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bbb;
+}
+
+.dot.active {
+  background: #333;
+}
+
+/* CART AND QUANTITY BUTTONS */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.add-cart {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  background: #e66b32;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.quantity button {
+  width: 25px;
+  height: 29px;
+  padding: 0;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: white;
+}
+
+.quantity span {
+  font-size: 13px;
+  font-weight: bold;
+  min-width: 14px;
+  text-align: center;
+}
+
+/* CART */
+
+.cart {
+  background: #333;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.cart h2 {
+  font-size: 20px;
+}
+
+.cart p {
+  color: white;
+  font-size: 14px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 350px) {
+  ul.topnav li a {
+    font-size: 11px;
+    padding: 13px 1px;
+  }
+
+  .product {
+    padding: 6px;
+  }
+
+  .product img,
+  .slider img {
+    height: 130px;
+  }
+
+  .add-cart {
+    font-size: 9px;
+    padding: 7px 2px;
+  }
+
+  .quantity {
+    gap: 2px;
+  }
+
+  .quantity button {
+    width: 21px;
+  }
+
+  .product p {
+    min-height: 38px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Shop</h1>
+</header>
+
+<ul class="topnav">
+  <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+  <li><a href="#" onclick="showPage('menu',this)">Menu</a></li>
+  <li><a href="#" onclick="showPage('promo',this)">Promo</a></li>
+  <li><a href="#" onclick="showPage('location',this)">Location</a></li>
+  <li><a href="#" onclick="showPage('about',this)">About</a></li>
+</ul>
+
+<div id="home" class="page active">
+  <h2>Welcome to My Shop!</h2>
+  <p>Discover our beautiful handmade products.</p>
+  <p>Visit our Menu to see our available products.</p>
+</div>
+
+<div id="menu" class="page">
+
+  <h2>Our Products</h2>
+
+  <div class="container">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+      <img
+        src="https://i.postimg.cc/mkLmSPRW/IMG-20261204-111721-186.jpg"
+        alt="Blue Flower Bouquet">
+
+      <h3>Product 1</h3>
+      <p>Flower for u</p>
+
+      <div class="actions">
+        <button class="add-cart" onclick="addToCart(1)">Add to Cart</button>
+        <div class="quantity">
+          <button onclick="changeQuantity(1,-1)">−</button>
+          <span id="qty1">0</span>
+          <button onclick="changeQuantity(1,1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+      <div class="slider">
+        <img
+          id="product2Image"
+          src="https://i.postimg.cc/ZqR174mV/IMG-20261205-022539-801.jpg"
+          alt="Flower Product 2">
+
+        <div class="slide-controls">
+          <button onclick="changeSlide(-1)">❮</button>
+          <div class="dots">
+            <span class="dot active" id="dot0"></span>
+            <span class="dot" id="dot1"></span>
+            <span class="dot" id="dot2"></span>
+            <span class="dot" id="dot3"></span>
+          </div>
+          <button onclick="changeSlide(1)">❯</button>
+        </div>
+      </div>
+
+      <h3>Product 2</h3>
+      <p>Flower Keychain Collection</p>
+
+      <div class="actions">
+        <button class="add-cart" onclick="addToCart(2)">Add to Cart</button>
+        <div class="quantity">
+          <button onclick="changeQuantity(2,-1)">−</button>
+          <span id="qty2">0</span>
+          <button onclick="changeQuantity(2,1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+      <img
+        src="https://placehold.co/600x400?text=Product+3"
+        alt="Product 3">
+
+      <h3>Product 3</h3>
+      <p>Bili na!</p>
+
+      <div class="actions">
+        <button class="add-cart" onclick="addToCart(3)">Add to Cart</button>
+        <div class="quantity">
+          <button onclick="changeQuantity(3,-1)">−</button>
+          <span id="qty3">0</span>
+          <button onclick="changeQuantity(3,1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+      <img
+        src="https://placehold.co/600x400?text=Product+4"
+        alt="Product 4">
+
+      <h3>Product 4</h3>
+      <p>Bili na!</p>
+
+      <div class="actions">
+        <button class="add-cart" onclick="addToCart(4)">Add to Cart</button>
+        <div class="quantity">
+          <button onclick="changeQuantity(4,-1)">−</button>
+          <span id="qty4">0</span>
+          <button onclick="changeQuantity(4,1)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cart">
+    <h2>🛒 My Cart</h2>
+    <p id="cart1">Product 1: 0</p>
+    <p id="cart2">Product 2: 0</p>
+    <p id="cart3">Product 3: 0</p>
+    <p id="cart4">Product 4: 0</p>
+    <h3 id="total">Total Items: 0</h3>
+  </div>
+
+</div>
+
+<div id="promo" class="page">
+  <h2>Our Promos</h2>
+  <p>Stay tuned for our special offers!</p>
+</div>
+
+<div id="location" class="page">
+  <h2>Our Location</h2>
+  <p>Visit our shop!</p>
+</div>
+
+<div id="about" class="page">
+  <h2>About Us</h2>
+  <p>Welcome to My Shop. Thank you for supporting our small business!</p>
+</div>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId, link) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('.topnav a').forEach(a => {
+    a.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+  link.classList.add('active');
+}
+
+// PRODUCT 2 SLIDESHOW
+
+const slides = [
+  "https://i.postimg.cc/ZqR174mV/IMG-20261205-022539-801.jpg",
+  "https://i.postimg.cc/mZMK6dxZ/IMG-20261205-022538-261.jpg",
+  "https://i.postimg.cc/qBj20rHw/IMG-20261205-022539-801.jpg",
+  "https://i.postimg.cc/tTR7m1Jy/IMG-20261205-022535-213.jpg"
+];
+
+let currentSlide = 0;
+
+function changeSlide(direction) {
+  currentSlide =
+    (currentSlide + direction + slides.length) % slides.length;
+
+  document.getElementById("product2Image").src =
+    slides[currentSlide];
+
+  document.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlide);
+  });
+}
+
+// QUANTITY SYSTEM
+
+let quantities = {
+  1: 0,
+  2: 0,
+  3: 0,
+  4: 0
+};
+
+// CART SYSTEM
+
+let cart = {
+  1: 0,
+  2: 0,
+  3: 0,
+  4: 0
+};
+
+function changeQuantity(product, amount) {
+  quantities[product] = Math.max(
+    0,
+    quantities[product] + amount
+  );
+
+  document.getElementById("qty" + product).textContent =
+    quantities[product];
+}
+
+// ADD TO CART
+
+function addToCart(product) {
+  if (quantities[product] === 0) {
+    alert("Please select a quantity first!");
+    return;
+  }
+
+  cart[product] += quantities[product];
+  quantities[product] = 0;
+
+  document.getElementById("qty" + product).textContent = 0;
+
+  updateCart();
+  alert("Product added to cart!");
+}
+
+// UPDATE CART
+
+function updateCart() {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById("cart" + i).textContent =
+      "Product " + i + ": " + cart[i];
+  }
+
+  let total = cart[1] + cart[2] + cart[3] + cart[4];
+
+  document.getElementById("total").textContent =
+    "Total Items: " + total;
+}
+
+</script>
+
+</body>
+</html>
